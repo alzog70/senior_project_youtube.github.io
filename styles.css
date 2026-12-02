@@ -1,2 +1,16 @@
-.quarto-grid-item .card-title { font-weight: 600; }
-.skill-note { color: #52606d; font-size: 0.9rem; }
+/* Give the site a subtle technical canvas without competing with the content. */
+body { background: radial-gradient(circle at 85% 0%, rgba(56,189,248,.12), transparent 28rem), #0f172a; }
+/* Keep the navigation crisp and product-like. */
+.navbar { border-bottom: 1px solid rgba(56,189,248,.22); background: rgba(15,23,42,.88); }
+/* Turn the homepage title into a stronger project identity moment. */
+.quarto-title h1 { letter-spacing: -.04em; font-size: clamp(2.8rem, 7vw, 5.5rem); }
+.quarto-title .subtitle { max-width: 42rem; color: #bae6fd; font-size: 1.25rem; }
+/* Make project cards feel like polished interface panels. */
+.quarto-grid-item .card { border: 1px solid rgba(56,189,248,.24); border-radius: 1rem; background: rgba(30,41,59,.72); box-shadow: 0 1rem 3rem rgba(0,0,0,.18); transition: transform .2s ease, border-color .2s ease; }
+.quarto-grid-item .card:hover { transform: translateY(-4px); border-color: #38bdf8; }
+.quarto-grid-item .card-title { font-weight: 700; }
+/* Use the mono face for small metadata, like a technical notebook. */
+.quarto-grid-item .card-attribution, .quarto-grid-item .card-footer { font-family: 'JetBrains Mono', monospace; font-size: .78rem; }
+/* Make calls to action clearly interactive. */
+.btn-primary { border: 0; border-radius: 999px; box-shadow: 0 .5rem 1.5rem rgba(56,189,248,.2); }
+.skill-note { color: #cbd5e1; font-size: .9rem; }

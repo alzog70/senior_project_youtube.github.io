@@ -1,0 +1,70 @@
+---
+title: "I tested my own app's advice: 1 of 6 held up"
+description: "Re-testing a creator app's suggestions with bootstrap ranges, permutation tests and Benjamini–Hochberg correction on 5 years of my own YouTube data."
+date: "2026-11-16"
+categories: [Python, Statistics, Hypothesis Testing, Data Visualization]
+featured: true
+tools: [Python, NumPy, pytest, uv]
+image: thumbnail.png
+---
+
+## The problem
+
+The first version of my app, Creator Compass, showed YouTube creators six
+suggestion cards, such as "5–15 minute videos are your sweet spot" or
+"Sunday uploads underperform". They looked convincing. But a pattern in one
+creator's videos can easily be luck, too few videos, or something else in
+disguise. Before trusting the app with real creators, I asked: **does its
+advice actually hold up on my own channel?**
+
+## My approach
+
+I rebuilt the app's pattern engine in a tested Python package and first
+checked that it matched the app exactly (0 mismatches on 240 scores). Then
+each card was tested the same way:
+
+- compare videos with the pattern against the rest, each video measured as
+  a share of its own "normal";
+- resample the videos thousands of times to get a range of likely effects
+  (**bootstrap**);
+- shuffle the labels to see how often chance alone does as well
+  (**permutation test**);
+- correct for testing many patterns at once (**Benjamini–Hochberg**);
+- require the whole range to sit outside a ±10% "too small to matter" band,
+  with at least 10 videos on each side;
+- for topics, find them on older videos and judge them on newer ones, so a
+  phrase isn't chosen and graded on the same videos.
+
+## The work
+
+![The six cards, each with its likely range. Lab test on 348 dated videos, before the app separated livestreams and series. Aggregate results only.](thumbnail.png)
+
+## The result
+
+- **1 of 6 suggestions held up** ("5–15 min videos", 2.1×, range 1.4–3.6×).
+  Sunday uploads were at most Possible (the range crosses "no effect"),
+  list-style titles were Not clear, and three topic cards had too few videos
+  to judge.
+- A second trap appeared once the app learned to tell livestreams and
+  2-hour series episodes apart from regular videos: three patterns it had
+  called **Strong** (question titles, 40 min–3 h videos, Sunday uploads)
+  were really streams and episodes being compared with 10-minute videos.
+  Once each format was compared with its own kind, they disappeared.
+- The app now runs these tests itself, in the browser, and only shows
+  Strong or Possible patterns as advice.
+
+## What I learned
+
+- Most patterns in a single channel are noise. A method that says "not
+  clear yet" honestly is more useful than one that always has an answer.
+- Comparing like with like (format, age, the counting rules of the time)
+  changed the answers more than any statistical test did.
+- Writing the method in two languages and testing that they agree caught
+  mistakes that neither version would have shown alone.
+
+## Links
+
+- [Creator Compass](../creator-compass/index.qmd): the app these tests now
+  run in.
+- The analysis code is in a private repository; it contains my channel's
+  raw data.

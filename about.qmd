@@ -1,21 +1,23 @@
 ---
 title: "About"
-image: profile.jpg
 about:
   template: jolla
   links:
     - icon: github
       text: GitHub
-      href: https://github.com/YOUR-USERNAME      # TODO
-    - icon: linkedin
-      text: LinkedIn
-      href: https://www.linkedin.com/in/YOUR-PROFILE   # TODO
+      href: https://github.com/alzog70
 ---
 
-<!-- TODO: write this yourself. A good About page answers four questions:
-1. What do you do and what are you studying?
-2. What kind of problems do you like?
-3. What have you built that you are proud of?
-4. How can someone reach you? -->
+I'm a Data Science student at BYU–Idaho and a YouTube creator.
 
-Write about yourself here.
+For my senior project I built [Creator Compass](projects/creator-compass/index.qmd),
+a private, evidence-based coach for YouTube creators. It compares every video
+with the creator's own normal and only gives advice that holds up to honest
+statistics. The first thing I tested was the app's own advice, and
+[only 1 of its 6 suggestions held up](projects/testing-my-apps-advice/index.qmd).
+
+I like problems where the data is messy and the honest answer is sometimes
+"not clear yet". This site records the decisions, experiments and progress
+behind the project.
+
+The best way to reach me is through [GitHub](https://github.com/alzog70).

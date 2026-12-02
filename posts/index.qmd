@@ -9,3 +9,6 @@ listing:
 page-layout: full
 title-block-banner: true
 ---
+
+Posts about how the project was built are on the way. Until then, the
+[projects](../projects/index.qmd) page shows the work and its results.

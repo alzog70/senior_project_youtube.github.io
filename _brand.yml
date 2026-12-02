@@ -1,15 +1,20 @@
-# Change these to make the site yours. Colors and fonts apply everywhere.
+# Written by scripts/brand.py from preset 'midnight'. Edit freely.
 color:
   palette:
-    ink: "#1f2933"
-    accent: "#2563eb"
+    ink: '#e2e8f0'
+    accent: '#38bdf8'
+    night: '#0f172a'
   foreground: ink
+  background: night
   primary: accent
 typography:
   fonts:
-    - family: Inter
-      source: google
-  base: Inter
+  - family: Space Grotesk
+    source: google
+  - family: JetBrains Mono
+    source: google
+  base: Space Grotesk
   headings:
-    family: Inter
+    family: Space Grotesk
     weight: 700
+  monospace: JetBrains Mono

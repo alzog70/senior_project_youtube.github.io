@@ -3,10 +3,13 @@ project:
   output-dir: docs
 
 website:
-  title: "Your Name"                      # TODO: your name
-  description: "Data science portfolio"   # TODO: one-line description
-  site-url: https://YOUR-USERNAME.github.io/YOUR-REPO   # TODO: needed for RSS and sharing
+  title: "Alex Zaugg"
+  description: "A senior project blog documenting the build of a YouTube analysis tool."
+  site-url: https://alzog70.github.io
   navbar:
+    # Dark bar with light text (the 'midnight' brand); without these Quarto picks dark text from the light-blue accent.
+    background: "#0f172a"
+    foreground: "#e2e8f0"
     left:
       - href: index.qmd
         text: Home
@@ -16,9 +19,7 @@ website:
     right:
       - about.qmd
       - icon: github
-        href: https://github.com/YOUR-USERNAME   # TODO
-      - icon: linkedin
-        href: https://www.linkedin.com/in/YOUR-PROFILE   # TODO
+        href: https://github.com/alzog70
 
 format:
   html:

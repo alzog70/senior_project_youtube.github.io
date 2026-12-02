@@ -1,0 +1,89 @@
+---
+title: "Creator Compass: a private coach for YouTube creators"
+description: "A browser app that compares every video with the creator's own normal and only gives advice that holds up to honest statistics."
+date: "2026-12-01"
+categories: [JavaScript, Web Development, Statistics, Data Visualization, Automated Testing]
+featured: true
+tools: [JavaScript, Node.js, Playwright, ESLint]
+image: thumbnail.png
+---
+
+## The problem
+
+I'm a YouTube creator. YouTube Studio shows me dozens of numbers about every
+video, but not **what to change next**. Most creator tools compare you with
+generic benchmarks ("a good click-through rate is 8%") or promise viral
+growth. I wanted a tool that answers three questions from *my own* channel's
+history: what is actually working, how sure is that, and what single change
+should I test next?
+
+## My approach
+
+- **Your baseline, not a benchmark.** Every video is compared with the
+  creator's own "normal": the middle value of their earlier videos of the
+  same format (Shorts, regular videos, livestreams and series episodes are
+  each compared only with their own kind).
+- **Honest evidence.** A pattern only becomes advice if it survives a
+  resampled range (bootstrap), a shuffle test for luck (permutation), a
+  correction for testing many patterns at once (Benjamini–Hochberg) and a
+  "too small to matter" band. Advice is labeled **Strong** or **Possible**;
+  everything else is "Not clear yet" and stays out of the way.
+- **Answer first, evidence on demand.** Each screen leads with one plain
+  sentence and one thing to try. Ranges and video counts sit behind a
+  closed "How sure?".
+- **Private by default.** The app reads a Studio export in the browser. No
+  channel login, nothing uploaded, and money columns are dropped at import.
+
+## The work
+
+Plain JavaScript in the browser, a small Node.js server with no
+dependencies, and a Python research lab used to validate each method before
+it ships in the app. The app's statistics engine is checked against the lab
+with parity tests.
+
+What a creator gets:
+
+- **Video report:** every upload explained against their normal, split into
+  how often it was shown, how many people clicked, and how much they watched.
+- **Early read:** for uploads under a week old, "not complete yet" for the
+  first two days, then one calm, provisional diagnosis.
+- **Next moves:** one to three suggestions that held up, each with a
+  "How sure?".
+- **Experiments:** plan one change and get a fair verdict afterwards.
+- **Transcript check:** filler words, possible retakes and pace from a
+  subtitle file, processed entirely in the browser.
+- **Learn:** short lessons that use the creator's own numbers.
+
+![The video report's early read on the app's invented sample channel (not real data).](thumbnail.png)
+
+## The result
+
+- Built and tested on one real channel: **452 videos over 5 years** of
+  Studio data. Results shown here are aggregates only.
+- The app's own advice was the first thing I tested: **only 1 of its 6
+  original suggestions held up** (see
+  [Testing my app's advice](../testing-my-apps-advice/index.qmd)). The app
+  now shows only what passes.
+- Every change runs through **115 automated tests** plus browser checks
+  (accessibility, phone layout, no console errors).
+- Real problems found and fixed along the way: YouTube changed how views are
+  counted in August 2026 (the app now compares "engaged views"); a fixed
+  ±15% "normal" called only 4 of 226 videos normal (each channel's own
+  middle half: 51 of 226); and real subtitle exports arrived broken, with
+  every timestamp at 00:00:00 and the text in reverse order.
+
+## What I learned
+
+- Plausible-looking numbers are not evidence. Several patterns that looked
+  strong on simple averages disappeared once each video format was compared
+  with its own kind.
+- Testing my own beliefs mattered too: two of my packaging "rules" were not
+  supported by my own data, so they were left out of the app.
+- Building for real users means designing the empty, early and "not clear
+  yet" states as carefully as the exciting ones.
+
+## Links
+
+- [Poster (PDF, 48×36 in)](poster.pdf), presented at the BYU–Idaho senior
+  project poster session, December 2026.
+- The code is in a private repository; it contains my channel's raw data.
